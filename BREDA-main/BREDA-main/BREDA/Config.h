@@ -90,6 +90,8 @@ uint32_t serial_timer = 1000;
 uint32_t transducer_timer = 200;
 uint32_t transducer_timerOffset = 0;
 uint32_t LED_timer = 500;
+unsigned long LED2_millis;
+bool LED2_status = false;
 
 // Performance
 bool performance_status = false;

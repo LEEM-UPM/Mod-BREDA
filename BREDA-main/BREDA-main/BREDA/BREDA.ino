@@ -143,19 +143,24 @@ void loop()
   if (RB_data.bytesUsed() >= 512 && !file_data.isBusy())
   {
     RB_data.writeOut(512);
+    flush_counter++;
   }
 
   #if TRANSDUCER == 1
   if (RB_pressure.bytesUsed() >= 512 && !file_pressure.isBusy())
   {
     RB_pressure.writeOut(512);
+    flush_counter++;
   }
   #endif
 
-  if (++flush_counter >= 5000)
+  if (flush_counter >= 100)
   {
     flush_counter = 0;
     file_data.flush();
+    digitalWrite(PIN_LED_RED, HIGH);
+    LED2_status = true;
+    LED2_millis = millis();
     #if TRANSDUCER == 1
       file_pressure.flush();
     #endif
@@ -186,10 +191,15 @@ void loop()
   }
   
   // Turns on and off the led each second
-  if (millis() > LED_time + LED_timer)
+  if (millis() > (LED_time + LED_timer))
   {
     LED_time = millis();
     LED_status = !LED_status;
     digitalWrite(PIN_LED_GREEN, LED_status);
+  }
+  if ((millis() > (LED2_millis + LED_timer)) && LED2_status)
+  {
+    LED2_status = false;
+    digitalWrite(PIN_LED_RED, LOW);
   }
 }
